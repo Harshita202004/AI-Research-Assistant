@@ -1,6 +1,6 @@
 # AI Research Assistant
 
-A document-grounded research workspace for exploring papers, asking questions with page-level citations, generating structured summaries, comparing studies, and surfacing research gaps. The app combines a Streamlit interface, a FastAPI REST service, SQLite conversation metadata, persistent Chroma vectors, PyMuPDF extraction, Gemini embeddings, and Gemini generation.
+**AI Research Assistant** is a document-grounded research workspace for exploring papers, asking questions with page-level citations, generating structured summaries, comparing studies, and surfacing research gaps. It combines a responsive Streamlit interface, a FastAPI REST service, SQLite metadata, persistent Chroma vectors, PyMuPDF extraction, and Google Gemini embeddings and generation.
 
 ## Problem and approach
 
@@ -15,7 +15,11 @@ Research papers are long and difficult to compare consistently. This app indexes
 - Source snippets tied to the original PDF filename and page.
 - SQLite chat sessions with message citations, revisit and delete controls.
 - Bounded research report workflow that composes summarization, comparison, and gap-analysis tools.
-- Mobile-aware Streamlit layout with collapsible native sidebar navigation.
+- Responsive Streamlit workspace with a persistent light/dark theme, collapsible sidebar navigation, searchable paper library, and actual library/activity metrics.
+- Theme preference persists in the `theme` URL parameter across refreshes and workspace navigation.
+- Sequential multi-PDF processing, batched Gemini embeddings, rolling request pacing, exponential backoff, and reusable Chroma vectors.
+
+The Streamlit interface uses a shared design-token palette for both themes. The single application theme switch is in the top navigation bar; the selected theme is stored in the URL so it survives refreshes and workspace navigation. The sidebar contains grouped workspace, AI tools, and history navigation and uses Streamlit's collapsible navigation drawer on narrow screens.
 
 ## Technology stack
 
@@ -26,9 +30,9 @@ Python 3.11+, Streamlit, FastAPI, Uvicorn, Google Gemini (`google-genai`), Chrom
 ```text
 Streamlit UI ── REST ──> FastAPI
                             ├── PDF processor (PyMuPDF + overlapping splitter)
-                            ├── Gemini embeddings ──> ChromaDB persistent collection
+                            ├── Gemini embeddings (batched, paced) ──> ChromaDB persistent collection
                             ├── Retriever ──> Gemini grounded generation
-                            └── SQLite (documents, sessions, messages, citations)
+                            └── SQLite (documents, sessions, messages, citations, embedding request ledger)
 ```
 
 ### RAG workflow
@@ -49,11 +53,12 @@ app/
   main.py                   REST routes and request validation
   services/
     agent.py                bounded report workflow
+    embedding_limits.py     rolling Gemini embedding request budget and pacing
     llm.py                  Gemini embeddings and generation
     pdf_processor.py        PDF extraction and chunking
     rag.py                  retrieval, chat, summaries, comparisons, gaps
     vector_store.py         Chroma persistence and semantic search
-streamlit_app.py            responsive user interface
+streamlit_app.py            responsive Streamlit interface and theme design system
 render.yaml                 separate Render API and UI services
 ```
 
@@ -106,7 +111,7 @@ Start the UI in another terminal:
 streamlit run streamlit_app.py --server.port 8502
 ```
 
-Open `http://localhost:8501`. FastAPI's interactive endpoint docs are at `http://localhost:8000/docs`.
+Open `http://localhost:8502`. FastAPI's interactive endpoint docs are at `http://localhost:8001/docs`.
 
 ## REST API
 
@@ -148,10 +153,6 @@ Run the API and UI, then use the checklist below. A live Gemini key is needed to
 - Ask multiple questions, revisit the chat from history, and delete the session.
 - Check the UI at narrow mobile widths in portrait and landscape; Streamlit's sidebar collapses behind its menu control.
 - Stop and restart the API and verify data remains available when `DATA_DIR` is persistent.
-
-## Screenshots
-
-Add current application screenshots here after running the app locally.
 
 ## Future enhancements
 

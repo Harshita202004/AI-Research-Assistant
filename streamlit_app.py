@@ -73,7 +73,13 @@ p,li{{color:var(--ink)}}
 
 .st-key-theme_switcher button{{background:linear-gradient(110deg,var(--accent),var(--accent-2))!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 26%,transparent)!important}}
 .st-key-theme_switcher button:hover{{filter:brightness(1.08);transform:translateY(-1px)}}
-header [data-testid="stToolbar"]{{display:none!important}}
+header [data-testid="stToolbar"]{{background:transparent!important;z-index:10000!important}}
+button[data-testid="stExpandSidebarButton"],button[data-testid="stSidebarCollapseButton"]{{display:flex!important;align-items:center;justify-content:center;width:42px!important;height:42px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--surface-2)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important;transition:background-color .16s ease,border-color .16s ease,transform .16s ease}}
+button[data-testid="stExpandSidebarButton"]:hover,button[data-testid="stSidebarCollapseButton"]:hover{{background:var(--accent-soft)!important;border-color:var(--accent)!important;transform:translateY(-1px)}}
+button[data-testid="stExpandSidebarButton"] svg,button[data-testid="stSidebarCollapseButton"] svg{{fill:var(--ink)!important;color:var(--ink)!important}}
+[data-testid="stSidebarContent"]{{min-width:0;overflow-x:hidden;overflow-y:auto}}
+[data-testid="stSidebar"] [data-testid="stButton"]{{min-width:0}}
+[data-testid="stSidebar"] button{{overflow-wrap:anywhere}}
 .dashboard-hero{{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);gap:28px;align-items:center;padding:clamp(27px,4vw,48px);border-radius:28px;margin:2px 0 22px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 17%,var(--surface)),var(--surface) 56%,color-mix(in srgb,var(--accent-2) 14%,var(--surface)));border:1px solid var(--line);box-shadow:var(--shadow);isolation:isolate}}
 .dashboard-hero:after{{content:'';position:absolute;width:340px;height:340px;border-radius:50%;right:14%;top:-240px;background:color-mix(in srgb,var(--accent) 14%,transparent);filter:blur(8px);z-index:-1}}
 .dashboard-hero h1{{font-size:clamp(2.1rem,4.7vw,3.6rem)!important;max-width:680px;margin:.1rem 0 .8rem!important}}
@@ -175,8 +181,48 @@ hr{{border-color:var(--line)}}
 .stProgress>div>div>div>div{{background:linear-gradient(90deg,var(--accent),var(--accent-2))}}
 @keyframes rise-in{{from{{opacity:0;transform:translateY(7px)}}to{{opacity:1;transform:translateY(0)}}}}
 .hero,.card,[data-testid="stMetric"]{{animation:rise-in .35s ease both}}
-@media(max-width:900px){{.block-container{{padding:1.35rem 1.1rem 4rem}}.hero{{border-radius:21px}}}}
-@media(max-width:640px){{.topbar-badge{{display:none}}.block-container{{padding:.9rem .8rem 3.5rem}}.hero{{padding:23px 20px;margin-bottom:19px}}.hero h1{{font-size:2rem!important}}.card{{padding:17px;border-radius:15px}}[data-testid="stMetric"]{{padding:13px}}[data-testid="stHorizontalBlock"]{{flex-wrap:wrap;gap:.65rem}}[data-testid="stHorizontalBlock"]>[data-testid="column"]{{flex:1 1 100%!important;width:100%!important;min-width:100%!important}}div.stButton>button,div[data-testid="stFormSubmitButton"]>button{{min-height:46px}}[data-testid="stChatMessage"]{{padding:13px}}}}
+@media(max-width:960px){{.block-container{{padding:1.45rem clamp(1rem,3vw,2rem) 4rem}}.topbar-badge{{display:none}}[data-testid="stHorizontalBlock"]:has(.dashboard-action)>[data-testid="column"]{{flex:1 1 calc(50% - .65rem)!important;width:calc(50% - .65rem)!important;min-width:calc(50% - .65rem)!important}}}}
+@media(max-width:640px){{
+  html,body,[data-testid="stAppViewContainer"]{{max-width:100%;overflow-x:hidden}}
+  .block-container{{width:100%;max-width:100%;padding:3.55rem .85rem 3.5rem}}
+  button[data-testid="stExpandSidebarButton"]{{position:fixed!important;top:.55rem!important;left:.65rem!important;z-index:10002!important}}
+  [data-testid="stSidebar"]{{max-width:min(88vw,340px)}}
+  [data-testid="stSidebar"] .block-container{{padding:1rem .85rem 1.5rem}}
+  .brand{{font-size:17px;margin-bottom:13px}}
+  .topbar{{min-width:0;padding:9px 10px;margin-bottom:18px;gap:8px}}
+  .topbar-crumb{{font-size:9px;letter-spacing:.05em}}
+  .topbar-current{{font-size:13px;overflow-wrap:anywhere}}
+  .topbar-badge{{display:none}}
+  [data-testid="stHorizontalBlock"]{{flex-wrap:wrap;gap:.65rem}}
+  [data-testid="stHorizontalBlock"]>[data-testid="column"]{{flex:1 1 100%!important;width:100%!important;min-width:0!important}}
+  [data-testid="stHorizontalBlock"]:has(.st-key-theme_switcher){{flex-wrap:nowrap!important;align-items:center;gap:.5rem}}
+  [data-testid="stHorizontalBlock"]:has(.st-key-theme_switcher)>[data-testid="column"]:first-child{{flex:1 1 auto!important;width:auto!important;min-width:0!important}}
+  [data-testid="stHorizontalBlock"]:has(.st-key-theme_switcher)>[data-testid="column"]:last-child{{flex:0 0 88px!important;width:88px!important;min-width:88px!important}}
+  .st-key-theme_switcher button{{min-height:40px!important;padding:0 .6rem!important;font-size:12px!important;white-space:nowrap}}
+  .hero{{padding:23px 19px;margin:0 0 18px;border-radius:20px}}
+  .hero h1{{font-size:2rem!important}}
+  .dashboard-hero{{grid-template-columns:minmax(0,1fr);padding:22px 18px;border-radius:20px;gap:17px}}
+  .dashboard-hero h1{{font-size:2.05rem!important;overflow-wrap:anywhere}}
+  .dashboard-signal{{padding:17px;border-radius:17px}}
+  .dashboard-signal-value{{font-size:38px}}
+  .section-title{{font-size:17px;margin:22px 0 10px}}
+  .page-heading{{margin:2px 0 18px}}
+  .page-heading h1{{overflow-wrap:anywhere}}
+  .card{{height:auto;min-width:0;padding:16px;border-radius:15px}}
+  .dashboard-stat{{min-height:92px;padding:14px 16px}}
+  .dashboard-action{{min-height:0;padding:16px}}
+  .recent-paper{{min-width:0;padding:15px}}
+  .recent-paper-title{{overflow-wrap:anywhere;word-break:break-word}}
+  [data-testid="stMetric"]{{padding:13px}}
+  [data-testid="stChatMessage"]{{padding:13px}}
+  [data-testid="stChatInput"]{{margin:0 .2rem}}
+  [data-testid="stFileUploader"]{{padding:12px}}
+  [data-testid="stFileUploader"] section{{padding:.65rem}}
+  [data-testid="stFileUploader"] button,div.stButton>button,div[data-testid="stFormSubmitButton"]>button,div[data-testid="stLinkButton"]>a{{min-height:44px}}
+  [data-testid="stDataFrame"],[data-testid="stTable"]{{max-width:100%;overflow-x:auto}}
+  .upload-empty-notice{{align-items:flex-start;padding:12px;font-size:13px}}
+  [data-testid="stExpander"]{{min-width:0}}
+}}
 @media(prefers-reduced-motion:reduce){{*,*::before,*::after{{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}}}
 </style>
 """, unsafe_allow_html=True)

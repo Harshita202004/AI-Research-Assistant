@@ -1,5 +1,7 @@
 # AI Research Assistant
 
+**Live Demo:** [https://research-assistant-ui-zkt8.onrender.com](https://research-assistant-ui-zkt8.onrender.com)
+
 **AI Research Assistant** is a document-grounded research workspace for exploring papers, asking questions with page-level citations, generating structured summaries, comparing studies, and surfacing research gaps. It combines a responsive Streamlit interface, a FastAPI REST service, SQLite metadata, persistent Chroma vectors, PyMuPDF extraction, and Google Gemini embeddings and generation.
 
 ## Problem and approach
